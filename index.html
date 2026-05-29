@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Monica & Vignesh Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .story {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: #1a0a00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Animated background */
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, #6b1a3a55 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 0%, #6b1a3a55 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, #3d0e0055 0%, transparent 60%),
+      linear-gradient(180deg, #2a0a1a 0%, #1a0500 40%, #0d0300 100%);
+  }
+
+  /* Kolam / mandala decorative rings */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: spin linear infinite;
+  }
+  .ring1 {
+    width: 420px; height: 420px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: #c9860022;
+    animation-duration: 30s;
+  }
+  .ring2 {
+    width: 360px; height: 360px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: #e8b06633;
+    animation-duration: 20s;
+    animation-direction: reverse;
+  }
+  .ring3 {
+    width: 300px; height: 300px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: #c9860022;
+    animation-duration: 25s;
+  }
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Floating particles (simulating diyas / stars) */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffdd88, #c98600 60%, transparent 100%);
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+    10%  { opacity: 0.9; }
+    80%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.2); }
+  }
+
+  /* Corner flowers */
+  .corner {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.55;
+    animation: pulse 3s ease-in-out infinite;
+    filter: hue-rotate(0deg);
+  }
+  .c-tl { top: 10px; left: 10px; transform: rotate(-20deg); }
+  .c-tr { top: 10px; right: 10px; transform: rotate(20deg); }
+  .c-bl { bottom: 10px; left: 10px; transform: rotate(20deg); }
+  .c-br { bottom: 10px; right: 10px; transform: rotate(-20deg); }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1) rotate(-20deg); }
+    50%       { opacity: 0.8; transform: scale(1.1) rotate(-20deg); }
+  }
+  .c-tr { animation-name: pulsetr; }
+  @keyframes pulsetr {
+    0%, 100% { opacity: 0.5; transform: scale(1) rotate(20deg); }
+    50%       { opacity: 0.8; transform: scale(1.1) rotate(20deg); }
+  }
+
+  /* Main card */
+  .card {
+    position: relative;
+    z-index: 10;
+    width: min(380px, 90vw);
+    text-align: center;
+    padding: 0 16px;
+    animation: fadeIn 1.2s ease forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .god-line {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    color: #e8b066;
+    margin-bottom: 4px;
+    opacity: 0.85;
+  }
+
+  .om {
+    font-size: 1.6rem;
+    color: #e8b066;
+    line-height: 1;
+    margin-bottom: 2px;
+    filter: drop-shadow(0 0 8px #e8b06688);
+    animation: glowPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { filter: drop-shadow(0 0 6px #e8b06688); }
+    50%       { filter: drop-shadow(0 0 18px #e8b066cc); }
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px auto;
+    width: 80%;
+    justify-content: center;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c98600, transparent);
+  }
+  .divider-diamond {
+    width: 5px; height: 5px;
+    background: #e8b066;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .invite-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    color: #c98600;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .wedding-title {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3.2rem;
+    color: #f5d08a;
+    line-height: 1;
+    filter: drop-shadow(0 2px 12px #c9860066);
+    margin-bottom: 0px;
+  }
+
+  .couple-block {
+    margin: 8px 0 4px;
+  }
+
+  .bride-name {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.3rem;
+    color: #f5d08a;
+    line-height: 1.1;
+    filter: drop-shadow(0 0 8px #e8b06655);
+  }
+
+  .bride-detail {
+    font-size: 0.65rem;
+    color: #d4a85a;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+  }
+
+  .and-symbol {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2rem;
+    color: #e8b066;
+    display: block;
+    margin: 2px 0;
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  .groom-name {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.3rem;
+    color: #f5d08a;
+    line-height: 1.1;
+    filter: drop-shadow(0 0 8px #e8b06655);
+  }
+  .groom-detail {
+    font-size: 0.65rem;
+    color: #d4a85a;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+  }
+
+  /* Event blocks */
+  .events {
+    margin: 8px 0 6px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .event-pill {
+    background: linear-gradient(135deg, #3d1000cc, #200800cc);
+    border: 1px solid #c9860055;
+    border-radius: 10px;
+    padding: 7px 12px;
+    flex: 1;
+    max-width: 160px;
+  }
+
+  .event-type {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.2rem;
+    color: #e8b066;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .event-date {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    color: #f5d08a;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+
+  .event-time {
+    font-size: 0.6rem;
+    color: #d4a85a;
+    opacity: 0.9;
+  }
+
+  /* Venue */
+  .venue-block {
+    background: linear-gradient(135deg, #3d100044, #20080044);
+    border: 1px solid #c9860033;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .venue-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    color: #f5d08a;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .venue-addr {
+    font-size: 0.6rem;
+    color: #d4a85a;
+    opacity: 0.85;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  /* Tap CTA */
+  .tap-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+  .tap-icon {
+    font-size: 1.1rem;
+    filter: drop-shadow(0 0 6px #e8b066aa);
+  }
+  .tap-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+    color: #e8b066;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-5px); }
+  }
+
+  /* Ripple on tap */
+  .ripple {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e8b06644, transparent 70%);
+    transform: scale(0);
+    animation: rippleAnim 0.6s ease-out forwards;
+    pointer-events: none;
+    z-index: 100;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(6); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="story" id="story">
+
+  <!-- Background -->
+  <div class="bg-layer"></div>
+
+  <!-- Decorative rings -->
+  <div class="ring ring1"></div>
+  <div class="ring ring2"></div>
+  <div class="ring ring3"></div>
+
+  <!-- Corner flowers -->
+  <div class="corner c-tl">🌸</div>
+  <div class="corner c-tr">🌸</div>
+  <div class="corner c-bl">🪔</div>
+  <div class="corner c-br">🪔</div>
+
+  <!-- Floating particles -->
+  <div id="particles"></div>
+
+  <!-- Main Card -->
+  <div class="card">
+
+    <div class="om">🕉</div>
+    <div class="god-line">Sri Muneeswaran Thunai</div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+    <div class="invite-label">Wedding Invitation</div>
+    <div class="wedding-title">Monica & Vignesh</div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+    <div class="couple-block">
+      <div class="bride-name">U. Monica Varshini</div>
+      <div class="bride-detail">M.Sc., Ph.D. · SRM Medical College, Chennai</div>
+      <span class="and-symbol">with</span>
+      <div class="groom-name">S. Vignesh</div>
+      <div class="groom-detail">B.Tech. · Alight Solutions, Chennai</div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+    <div class="events">
+      <div class="event-pill">
+        <div class="event-type">Reception</div>
+        <div class="event-date">03 · 06 · 2026</div>
+        <div class="event-time">6:00 PM onwards</div>
+      </div>
+      <div class="event-pill">
+        <div class="event-type">Wedding</div>
+        <div class="event-date">04 · 06 · 2026</div>
+        <div class="event-time">7:30 AM – 9:00 AM</div>
+      </div>
+    </div>
+
+    <div class="venue-block">
+      <div class="venue-name">ARUL MURUGAN TOWERS · 1ST FLOOR<br>JAYALAKSHMI ANJANEYAR MAHAL</div>
+      <div class="venue-addr">📍 Old Pallavaram, Perumal Nagar, 200ft Radial Road, Chennai – 600117</div>
+    </div>
+
+    <div class="tap-cta">
+      <div class="tap-icon">👆</div>
+      <div class="tap-text">Tap anywhere · Get Directions</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Generate floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 5 + 3;
+    p.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      bottom: ${Math.random() * 30}%;
+      animation-duration: ${Math.random() * 4 + 3}s;
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    container.appendChild(p);
+  }
+
+  // Google Maps link for the venue
+  const mapsUrl = "https://www.google.com/maps/search/Jayalakshmi+Anjaneyar+Mahal+Old+Pallavaram+Chennai";
+
+  // Tap anywhere → ripple → redirect
+  document.getElementById('story').addEventListener('click', function(e) {
+    // Ripple effect
+    const ripple = document.createElement('div');
+    ripple.className = 'ripple';
+    const size = 80;
+    ripple.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${e.clientX - size/2}px;
+      top: ${e.clientY - size/2}px;
+    `;
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 700);
+
+    // Redirect after short delay
+    setTimeout(() => {
+      window.open(mapsUrl, '_blank');
+    }, 300);
+  });
+</script>
+</body>
+</html>
